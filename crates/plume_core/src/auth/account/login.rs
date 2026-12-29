@@ -159,14 +159,34 @@ impl Account {
             "Content-Type",
             HeaderValue::from_str("text/x-xml-plist").unwrap(),
         );
-        gsa_headers.insert("Accept", HeaderValue::from_str("*/*").unwrap());
+        gsa_headers.insert("Accept", HeaderValue::from_static("text/x-xml-plist"));
         gsa_headers.insert(
             "User-Agent",
-            HeaderValue::from_str("akd/1.0 CFNetwork/978.0.7 Darwin/18.7.0").unwrap(),
+            HeaderValue::from_str("akd/1.0 CFNetwork/3896.200.61 Darwin/27.2.0").unwrap(),
+        );
+        gsa_headers.insert(
+            "X-Apple-I-SRL-NO",
+            HeaderValue::from_static("C02000000000"),
         );
         gsa_headers.insert(
             "X-MMe-Client-Info",
             HeaderValue::from_str(&anisette.get_header("x-mme-client-info")?).unwrap(),
+        );
+        gsa_headers.insert(
+            "X-Apple-Client-App-Name",
+            HeaderValue::from_static("Xcode"),
+        );
+        gsa_headers.insert(
+            "X-Apple-I-Client-Bundle-Id",
+            HeaderValue::from_static("com.apple.dt.Xcode"),
+        );
+        gsa_headers.insert(
+            "X-Apple-App-Info",
+            HeaderValue::from_static("com.apple.gs.xcode.auth"),
+        );
+        gsa_headers.insert(
+            "X-Xcode-Version",
+            HeaderValue::from_static("27.0 (27A5218g)"),
         );
 
         let header = RequestHeader {
@@ -197,18 +217,25 @@ impl Account {
             .await;
 
         let res = parse_response(res).await?;
+        log::debug!("GSA init status: {:?}, sp: {:?}", res.get("Status"), res.get("sp"));
         check_error(&res)?;
 
         let salt = res.get("s").unwrap().as_data().unwrap();
         let b_pub = res.get("B").unwrap().as_data().unwrap();
         let iters = res.get("i").unwrap().as_signed_integer().unwrap();
         let c = res.get("c").unwrap().as_string().unwrap();
+        let sp = res.get("sp").and_then(|v| v.as_string()).unwrap_or("s2k");
 
         let hashed_password = Sha256::digest(password.as_bytes());
+        let password_key = if sp == "s2k_fo" {
+            hex::encode(hashed_password).into_bytes()
+        } else {
+            hashed_password.to_vec()
+        };
 
         let mut password_buf = [0u8; 32];
         pbkdf2::pbkdf2::<hmac::Hmac<Sha256>>(
-            &hashed_password,
+            &password_key,
             salt,
             iters as u32,
             &mut password_buf,

@@ -156,7 +156,7 @@ impl AnisetteData {
                     "X-Apple-I-Client-Time".to_string(),
                     dt.format("%+").to_string().replace("+00:00", "Z"),
                 ),
-                ("X-Apple-I-SRL-NO".to_string(), serial),
+                ("X-Apple-I-SRL-NO".to_string(), if serial == "0" || serial.is_empty() { "C02000000000".to_string() } else { serial }),
                 ("X-Apple-I-TimeZone".to_string(), "UTC".to_string()),
                 ("X-Apple-Locale".to_string(), "en_US".to_string()),
                 ("X-Apple-I-MD-RINFO".to_string(), self.routing_info.clone()),
@@ -188,12 +188,14 @@ impl AnisetteClient {
     pub async fn new(url: String) -> Result<AnisetteClient, AnisetteError> {
         let path = format!("{}/v3/client_info", url);
         let http_client = make_reqwest()?;
-        let client_info = http_client
+        let mut client_info = http_client
             .get(path)
             .send()
             .await?
             .json::<AnisetteClientInfo>()
             .await?;
+        client_info.client_info = LOOKUP_CLIENT_INFO.to_string();
+        client_info.user_agent = crate::adi_proxy::AKD_USER_AGENT.to_string();
         Ok(AnisetteClient { client_info, url })
     }
 
@@ -209,6 +211,12 @@ impl AnisetteClient {
             .header("X-Mme-Client-Info", client_info)
             .header("User-Agent", &self.client_info.user_agent)
             .header("Content-Type", "text/x-xml-plist")
+            .header("Accept", "text/x-xml-plist")
+            .header("X-Apple-Client-App-Name", "Xcode")
+            .header("X-Apple-I-Client-Bundle-Id", "com.apple.dt.Xcode")
+            .header("X-Xcode-Version", "27.0 (27A5218g)")
+            .header("X-Apple-App-Info", "com.apple.gs.xcode.auth")
+            .header("X-Apple-I-SRL-NO", "C02000000000")
             .header("X-Apple-I-MD-LU", encode_hex(&state.md_lu()))
             .header("X-Mme-Device-Id", state.device_id())
             .header("X-Apple-I-Client-Time", dt.format("%+").to_string())

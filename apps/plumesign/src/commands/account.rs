@@ -42,10 +42,10 @@ pub enum AccountCommands {
 #[command(arg_required_else_help = true)]
 pub struct LoginArgs {
     /// Apple ID email
-    #[arg(short = 'u', long = "username", value_name = "EMAIL")]
+    #[arg(short = 'u', long = "username", value_name = "EMAIL", allow_hyphen_values = true)]
     pub username: Option<String>,
     /// Password (will prompt if not provided)
-    #[arg(short = 'p', long = "password", value_name = "PASSWORD")]
+    #[arg(short = 'p', long = "password", value_name = "PASSWORD", allow_hyphen_values = true)]
     pub password: Option<String>,
 }
 

@@ -35,11 +35,31 @@ impl Account {
         gsa_headers.insert("Accept", HeaderValue::from_str("*/*").unwrap());
         gsa_headers.insert(
             "User-Agent",
-            HeaderValue::from_str("akd/1.0 CFNetwork/978.0.7 Darwin/18.7.0").unwrap(),
+            HeaderValue::from_str("akd/1.0 CFNetwork/3896.200.61 Darwin/27.2.0").unwrap(),
+        );
+        gsa_headers.insert(
+            "X-Apple-I-SRL-NO",
+            HeaderValue::from_static("C02000000000"),
         );
         gsa_headers.insert(
             "X-MMe-Client-Info",
             HeaderValue::from_str(&valid_anisette.get_header("x-mme-client-info")?).unwrap(),
+        );
+        gsa_headers.insert(
+            "X-Apple-Client-App-Name",
+            HeaderValue::from_static("Xcode"),
+        );
+        gsa_headers.insert(
+            "X-Apple-I-Client-Bundle-Id",
+            HeaderValue::from_static("com.apple.dt.Xcode"),
+        );
+        gsa_headers.insert(
+            "X-Apple-App-Info",
+            HeaderValue::from_static("com.apple.gs.xcode.auth"),
+        );
+        gsa_headers.insert(
+            "X-Xcode-Version",
+            HeaderValue::from_static("27.0 (27A5218g)"),
         );
 
         let header = RequestHeader {

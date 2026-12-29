@@ -54,7 +54,7 @@ impl AnisetteData {
         if client_info {
             let client_info = match old_client_info {
                 Some(v) => {
-                    let temp = v.as_str();
+                    let temp = v.replace("<macOS;", "<Mac OS X;");
 
                     temp.replace(
                         temp.split('<').nth(3).unwrap().split('>').nth(0).unwrap(),
@@ -73,13 +73,19 @@ impl AnisetteData {
                 "X-Apple-App-Info".to_owned(),
                 "com.apple.gs.xcode.auth".to_owned(),
             );
-            headers.insert("X-Xcode-Version".to_owned(), "11.2 (11B41)".to_owned());
+            headers.insert("X-Xcode-Version".to_owned(), "27.0 (27A5218g)".to_owned());
+            headers.insert("X-Apple-Client-App-Name".to_owned(), "Xcode".to_owned());
+            headers.insert(
+                "X-Apple-I-Client-Bundle-Id".to_owned(),
+                "com.apple.dt.Xcode".to_owned(),
+            );
         }
 
         if cpd {
             headers.insert("bootstrap".to_owned(), "true".to_owned());
+            headers.insert("capp".to_owned(), "Xcode".to_owned());
             headers.insert("icscrec".to_owned(), "true".to_owned());
-            headers.insert("loc".to_owned(), "en_GB".to_owned());
+            headers.insert("loc".to_owned(), "en_US".to_owned());
             headers.insert("pbe".to_owned(), "false".to_owned());
             headers.insert("prkgen".to_owned(), "true".to_owned());
             headers.insert("svct".to_owned(), "iCloud".to_owned());

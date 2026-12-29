@@ -121,9 +121,9 @@ pub trait ConfigurableADIProxy: ADIProxy {
     fn set_provisioning_path(&mut self, path: &str) -> Result<(), ADIError>;
 }
 
-pub const AKD_USER_AGENT: &str = "akd/1.0 CFNetwork/808.1.4";
+pub const AKD_USER_AGENT: &str = "akd/1.0 CFNetwork/3896.200.61 Darwin/27.2.0";
 pub const LOOKUP_CLIENT_INFO: &str =
-    "<MacBookPro13,2> <macOS;13.1;22C65> <com.apple.AuthKit/1 (com.apple.akd/1.0)>";
+    "<MacBookPro17,1> <Mac OS X;27.2.1;26B131> <com.apple.AuthKit/1 (com.apple.akd/1.0)>";
 pub const DS_ID: i64 = -2;
 pub const IDENTIFIER_LENGTH: usize = 16;
 pub type Identifier = [u8; IDENTIFIER_LENGTH];
