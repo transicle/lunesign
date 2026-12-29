@@ -1,5 +1,5 @@
 [package]
-name = "plumesign"
+name = "lunesign"
 edition.workspace = true
 version.workspace = true
 authors.workspace = true

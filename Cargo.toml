@@ -1,23 +1,22 @@
 [workspace]
 resolver = "3"
 members = [
-    "apps/plumeimpactor",
-    "apps/plumesign", 
+    "apps/lunesign",
     "3rdparty/decompress",
     "3rdparty/omnisette",
     "crates/plume_core",
-    "crates/plume_gestalt", 
+    "crates/plume_gestalt",
     "crates/plume_store",
     "crates/plume_utils",
 ]
-default-members = ["apps/plumeimpactor"]
+default-members = ["apps/lunesign"]
 
 [workspace.package]
 edition = "2024"
 version = "2.7.3"
-authors = ["C <claration@riseup.net>"]
+authors = ["C <claration@riseup.net>", "transicle"]
 license = "MIT"
-repository = "https://github.com/claration/Impactor"
+repository = "https://github.com/transicle/lunesign"
 
 # We use `opt-level = "s"` as it significantly reduces binary size.
 # We could then use the `#[optimize(speed)]` attribute for spot optimizations.

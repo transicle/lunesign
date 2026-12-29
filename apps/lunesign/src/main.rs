@@ -33,7 +33,7 @@ pub fn get_data_path() -> PathBuf {
         })
     };
 
-    let dir = Path::new(&base).join("PlumeImpactor");
+    let dir = Path::new(&base).join("lunesign");
 
     fs::create_dir_all(&dir).ok();
 

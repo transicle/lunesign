@@ -7,10 +7,10 @@ pub mod sign;
 
 #[derive(Debug, Parser)]
 #[command(
-    name = "plumesign",
+    name = "lunesign",
     author,
     version,
-    about = "iOS code signing and inspection tool",
+    about = "iOS code signing and inspection CLI",
     disable_help_subcommand = true,
     arg_required_else_help = true
 )]
